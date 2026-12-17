@@ -1,0 +1,26 @@
+# Environment variables and secrets
+.env
+.env.*
+**/profiles.yml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Airflow
+airflow/logs/
+airflow/config/
+airflow/plugins/
+
+# dbt generated files
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

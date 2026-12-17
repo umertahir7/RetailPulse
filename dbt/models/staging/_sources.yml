@@ -1,0 +1,33 @@
+
+version: 2
+
+sources:
+  - name: retailpulse_gold
+    description: >
+      Curated Gold-layer datasets produced in Databricks using
+      the Medallion Architecture. These datasets are loaded into
+      Snowflake and serve as the source for dbt transformations.
+
+    database: RETAILPULSE_DB
+    schema: GOLD
+
+    tables:
+      - name: gold_sales
+        description: >
+          Order-item-level sales dataset containing product revenue,
+          freight charges, purchase dates, and order information.
+
+      - name: gold_delivery
+        description: >
+          Order-level delivery dataset containing delivery timestamps,
+          delivery duration, estimated dates, and delay indicators.
+
+      - name: gold_products
+        description: >
+          Product-level dataset containing product attributes,
+          sales metrics, revenue, and freight aggregates.
+
+      - name: gold_customers
+        description: >
+          Customer-level dataset containing purchasing behaviour,
+          spending metrics, order frequency, and review information.

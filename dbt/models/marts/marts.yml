@@ -1,0 +1,74 @@
+
+version: 2
+
+models:
+  - name: monthly_sales
+    description: "Monthly sales summary with one row per purchase year and month."
+
+    columns:
+      - name: purchase_year
+        data_tests:
+          - not_null
+
+      - name: purchase_month
+        data_tests:
+          - not_null
+
+  - name: category_performance
+    description: "Category-level sales performance with all sales records retained."
+
+    columns:
+      - name: product_category
+        data_tests:
+          - not_null
+          - unique
+
+  - name: delivery_performance
+    description: "State-level delivery performance metrics."
+
+    columns:
+      - name: customer_state
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: late_delivery_rate
+        data_tests:
+          - not_null
+
+  - name: customer_segments
+    description: "Customer-level segmentation based on order frequency and purchasing spend percentiles."
+
+    columns:
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: frequency_segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - No Purchase
+                  - One-Time Customer
+                  - Repeat Customer
+                  - Frequent Customer
+
+      - name: spending_segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Not Applicable
+                  - Low Spending
+                  - Moderate Spending
+                  - High Spending
+                  - Top Spending
+

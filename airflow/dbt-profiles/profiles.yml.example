@@ -1,0 +1,13 @@
+retailpulse:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: YOUR_SNOWFLAKE_ACCOUNT
+      user: YOUR_SNOWFLAKE_USER
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: YOUR_SNOWFLAKE_ROLE
+      warehouse: RETAILPULSE_WH
+      database: RETAILPULSE_DB
+      schema: DBT_DEV
+      threads: 2

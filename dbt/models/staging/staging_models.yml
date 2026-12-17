@@ -1,0 +1,63 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Clean staging view containing one row per actual customer."
+
+    columns:
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_sales
+    description: "Clean staging view for e-commerce sales data."
+
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        data_tests:
+          - not_null
+
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - delivered
+                  - shipped
+                  - canceled
+                  - invoiced
+                  - processing
+                  - unavailable
+                  - approved
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+  - name: stg_products
+    description: "Staging view containing one row per product."
+
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_delivery
+    description: "Staging view containing one row per order."
+
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
